@@ -61,21 +61,26 @@ Available search contexts:
 | `qwant`         | `https://www.qwant.com/?q=`                        |
 | `givero`        | `https://www.givero.com/search?q=`                 |
 | `stackoverflow` | `https://stackoverflow.com/search?q=`              |
-| `wolframalpha`  | `https://wolframalpha.com/input?i=`                |
+| `wolframalpha`  | `https://www.wolframalpha.com/input/?i=`           |
 | `archive`       | `https://web.archive.org/web/*/`                   |
 | `scholar`       | `https://scholar.google.com/scholar?q=`            |
 | `nixpkgs`       | `https://search.nixos.org/packages?query=`         |
 | `nixoptions`    | `https://search.nixos.org/options?query=`          |
-| `aur`           | `https://aur.archlinux.org/packages?K=`            |
+| `aur`           | `https://aur.archlinux.org/packages?O=0&K=`        |
 | `gpo`           | `https://gpo.zugaina.org/Search?search=`           |
 | `searx`         | `https://searx.org/search?q=`                      |
 | `brave`         | `https://search.brave.com/search?q=`               |
 | `urbandict`     | `https://www.urbandictionary.com/define.php?term=` |
 | `deepl`         | `https://www.deepl.com/translator#auto/auto/`      |
 | `dockerhub`     | `https://hub.docker.com/search?q=`                 |
+| `gems`          | `https://rubygems.org/search?query=`               |
 | `npmpkg`        | `https://www.npmjs.com/search?q=`                  |
 | `packagist`     | `https://packagist.org/?query=`                    |
 | `gopkg`         | `https://pkg.go.dev/search?m=package&q=`           |
+| `maven`         | `https://central.sonatype.com/search?q=`           |
+| `pypi`          | `https://pypi.org/search/?q=`                      |
+| `archwiki`      | `https://wiki.archlinux.org/index.php?search=`     |
+| `wikipedia`     | `https://en.wikipedia.org/w/index.php?search=`     |
 | `chatgpt`       | `https://chatgpt.com/?q=`                          |
 | `claudeai`      | `https://claude.ai/new?q=`                         |
 | `grok`          | `https://grok.com/?q=`                             |
@@ -83,6 +88,9 @@ Available search contexts:
 | `ppai`          | `https://www.perplexity.ai/search/new?q=`          |
 | `rscrate`       | `https://crates.io/search?q=`                      |
 | `rsdoc`         | `https://docs.rs/releases/search?query=`           |
+| `brs`           | `https://search.brave.com/search?q=`               |
+| `ddg`           | `https://www.duckduckgo.com/?q=`                   |
+| `sp`            | `https://www.startpage.com/do/search?q=`           |
 
 ## Custom Search
 

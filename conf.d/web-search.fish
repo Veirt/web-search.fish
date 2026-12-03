@@ -19,38 +19,50 @@ set -g _web_search_fish_engines \
     scholar "https://scholar.google.com/scholar?q=" \
     nixpkgs "https://search.nixos.org/packages?query=" \
     nixoptions "https://search.nixos.org/options?query=" \
-    aur "https://aur.archlinux.org/packages?K=" \
+    aur "https://aur.archlinux.org/packages?O=0&K=" \
     gpo "https://gpo.zugaina.org/Search?search=" \
     searx "https://searx.org/search?q=" \
     brave "https://search.brave.com/search?q=" \
     urbandict "https://www.urbandictionary.com/define.php?term=" \
     deepl "https://www.deepl.com/translator#auto/auto/" \
     dockerhub "https://hub.docker.com/search?q=" \
+    gems "https://rubygems.org/search?query=" \
     npmpkg 	"https://www.npmjs.com/search?q=" \
     packagist 	"https://packagist.org/?query=" \
     gopkg 	"https://pkg.go.dev/search?m=package&q=" \
+    maven "https://central.sonatype.com/search?q=" \
+    pypi "https://pypi.org/search/?q=" \
+    archwiki "https://wiki.archlinux.org/index.php?search=" \
+    wikipedia "https://en.wikipedia.org/w/index.php?search=" \
     chatgpt "https://chatgpt.com/?q=" \
     claudeai "https://claude.ai/new?q=" \
     grok "https://grok.com/?q=" \
     reddit "https://www.reddit.com/search/?q=" \
     ppai "https://www.perplexity.ai/search/new?q=" \
     rscrate "https://crates.io/search?q=" \
-    rsdoc "https://docs.rs/releases/search?query="
+    rsdoc "https://docs.rs/releases/search?query=" \
+    brs "https://search.brave.com/search?q=" \
+    ddg "https://www.duckduckgo.com/?q=" \
+    sp "https://www.startpage.com/do/search?q="
 
 
 # the variable that prevent custom engines being loaded multiple times
 set -g _web_search_fish_custom_loaded 0
 
 function _web_search_get_url
-    set -l context_idx (contains -i $argv[1] $_web_search_fish_engines)
-    if not test -n "$context_idx"
+    if test (count $argv) -eq 0
+        return 1
+    end
+
+    set -l context_idx (contains -i -- $argv[1] $_web_search_fish_engines)
+    if not test -n "$context_idx"; or test (math $context_idx % 2) -ne 1
         return 1
     end
 
     set -l url $_web_search_fish_engines[(math $context_idx + 1)] # + 1 in this case to get the url
 
     if test (count $argv) -ge 2
-        set query (string escape --style=url $argv[2..-1])
+        set query (string escape --style=url -- $argv[2..-1])
     else
         set query ''
     end
