@@ -72,39 +72,41 @@ end
 
 function _web_search_get_open_cmd
     switch (uname)
-        case Linux
-            echo "nohup xdg-open"
+        case Linux '*BSD' DragonFly
+            if type -q xdg-open
+                echo "nohup xdg-open"
+            else if type -q wslview
+                echo "wslview"
+            end
         case Darwin
             echo "open"
     end
 end
 
 function _web_search_load_custom_engines
-    if test $_web_search_fish_custom_loaded -eq 0
-        set -l custom_env_engines (env | grep ^WEB_SEARCH)
-        set -l custom_search_engines (string split '\n' $custom_env_engines)
-        for engine in $custom_search_engines
-            set -l search_engine (string split -m 1 = $engine)
-            set -l context (echo $search_engine[1] | string sub -s 12)
-            set -l url $search_engine[2]
-
-            set -a _web_search_fish_engines $context $url
+    for var in (set -nx)
+        if string match -q 'WEB_SEARCH_*' -- $var
+            set -l context (string sub -s 12 -- $var)
+            if test -n "$context"; and not contains -- $context $_web_search_fish_engines
+                set -a _web_search_fish_engines $context $$var
+            end
         end
     end
     set -g _web_search_fish_custom_loaded 1
 end
 
-function _web_search_load_custom_engines
-    if test $_web_search_fish_custom_loaded -eq 0
-        set -l custom_env_engines (env | grep ^WEB_SEARCH)
-        set -l custom_search_engines (string split '\n' $custom_env_engines)
-        for engine in $custom_search_engines
-            set -l search_engine (string split -m 1 = $engine)
-            set -l context (echo $search_engine[1] | string sub -s 12)
-            set -l url $search_engine[2]
-
-            set -a _web_search_fish_engines $context $url
+function _web_search_contexts
+    set -l contexts
+    for i in (seq 1 2 (count $_web_search_fish_engines))
+        set -a contexts $_web_search_fish_engines[$i]
+    end
+    for var in (set -nx)
+        if string match -q 'WEB_SEARCH_*' -- $var
+            set -l context (string sub -s 12 -- $var)
+            if test -n "$context"; and not contains -- $context $contexts
+                set -a contexts $context
+            end
         end
     end
-    set -g _web_search_fish_custom_loaded 1
+    printf '%s\n' $contexts
 end

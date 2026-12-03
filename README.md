@@ -7,7 +7,8 @@ Inspired by [oh-my-zsh/web-search](https://github.com/ohmyzsh/ohmyzsh/tree/maste
 
 ## Requirement
 
-- `xdg-open(1)`: [xdg-utils](https://www.freedesktop.org/wiki/Software/xdg-utils/)
+- Linux / BSD: `xdg-open(1)` ([xdg-utils](https://www.freedesktop.org/wiki/Software/xdg-utils/)) or `wslview` on WSL
+- macOS: `open(1)` (built-in)
 
 ## Installation
 
