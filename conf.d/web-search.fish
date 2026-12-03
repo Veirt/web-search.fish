@@ -12,7 +12,6 @@ set -g _web_search_fish_engines \
     ecosia "https://www.ecosia.org/search?q=" \
     goodreads "https://www.goodreads.com/search?q=" \
     qwant "https://www.qwant.com/?q=" \
-    givero "https://www.givero.com/search?q=" \
     stackoverflow "https://stackoverflow.com/search?q=" \
     wolframalpha "https://www.wolframalpha.com/input/?i=" \
     archive "https://web.archive.org/web/*/" \
@@ -21,7 +20,6 @@ set -g _web_search_fish_engines \
     nixoptions "https://search.nixos.org/options?query=" \
     aur "https://aur.archlinux.org/packages?O=0&K=" \
     gpo "https://gpo.zugaina.org/Search?search=" \
-    searx "https://searx.org/search?q=" \
     brave "https://search.brave.com/search?q=" \
     urbandict "https://www.urbandictionary.com/define.php?term=" \
     deepl "https://www.deepl.com/translator#auto/auto/" \
