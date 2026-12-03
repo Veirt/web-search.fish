@@ -54,7 +54,11 @@ set -g _web_search_fish_engines \
     hex "https://hex.pm/packages?search=" \
     hackage "https://hackage.haskell.org/packages/search?terms=" \
     flathub "https://flathub.org/apps/search?q=" \
-    huggingface "https://huggingface.co/search/full-text?q="
+    huggingface "https://huggingface.co/search/full-text?q=" \
+    codeberg "https://codeberg.org/explore/repos?q=" \
+    kagi "https://kagi.com/search?q=" \
+    repology "https://repology.org/projects/?search=" \
+    imdb "https://www.imdb.com/find/?q="
 
 
 # the variable that prevent custom engines being loaded multiple times

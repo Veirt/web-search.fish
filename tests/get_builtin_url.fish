@@ -18,4 +18,8 @@ source ./functions/web-search.fish
     test (_web_search_get_url mdn array) = "https://developer.mozilla.org/en-US/search?q=array"
     and test (_web_search_get_url nuget newtonsoft) = "https://www.nuget.org/packages?q=newtonsoft"
     and test (_web_search_get_url huggingface llama) = "https://huggingface.co/search/full-text?q=llama"
+    and test (_web_search_get_url codeberg fish) = "https://codeberg.org/explore/repos?q=fish"
+    and test (_web_search_get_url kagi fish) = "https://kagi.com/search?q=fish"
+    and test (_web_search_get_url repology neovim) = "https://repology.org/projects/?search=neovim"
+    and test (_web_search_get_url imdb matrix) = "https://www.imdb.com/find/?q=matrix"
 ) $status -eq 0
