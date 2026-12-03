@@ -43,7 +43,18 @@ set -g _web_search_fish_engines \
     rsdoc "https://docs.rs/releases/search?query=" \
     brs "https://search.brave.com/search?q=" \
     ddg "https://www.duckduckgo.com/?q=" \
-    sp "https://www.startpage.com/do/search?q="
+    sp "https://www.startpage.com/do/search?q=" \
+    mdn "https://developer.mozilla.org/en-US/search?q=" \
+    devdocs "https://devdocs.io/#q=" \
+    caniuse "https://caniuse.com/?search=" \
+    archman "https://man.archlinux.org/search?q=" \
+    gitlab "https://gitlab.com/explore/projects?name=" \
+    nuget "https://www.nuget.org/packages?q=" \
+    pubdev "https://pub.dev/packages?q=" \
+    hex "https://hex.pm/packages?search=" \
+    hackage "https://hackage.haskell.org/packages/search?terms=" \
+    flathub "https://flathub.org/apps/search?q=" \
+    huggingface "https://huggingface.co/search/full-text?q="
 
 
 # the variable that prevent custom engines being loaded multiple times

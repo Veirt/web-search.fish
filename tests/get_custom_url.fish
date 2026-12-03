@@ -15,9 +15,9 @@ _web_search_load_custom_engines
 ) $status -eq 1
 @test "pick up custom engines added after initial load without duplicating" (
     set -l before_count (count $_web_search_fish_engines)
-    set -x WEB_SEARCH_mdn "https://developer.mozilla.org/en-US/search?q="
+    set -x WEB_SEARCH_custom_late_test "https://example.com/search?q="
     _web_search_load_custom_engines
     set -l after_count (count $_web_search_fish_engines)
     test (math $after_count - $before_count) -eq 2
-    and test (_web_search_get_url mdn array) = "https://developer.mozilla.org/en-US/search?q=array"
+    and test (_web_search_get_url custom_late_test array) = "https://example.com/search?q=array"
 ) $status -eq 0

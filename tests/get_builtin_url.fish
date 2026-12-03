@@ -14,3 +14,8 @@ source ./functions/web-search.fish
 @test "synced short contexts resolve properly" (
     _web_search_get_url ddg fish shell
 ) = "https://www.duckduckgo.com/?q=fish shell"
+@test "developer and package contexts resolve properly" (
+    test (_web_search_get_url mdn array) = "https://developer.mozilla.org/en-US/search?q=array"
+    and test (_web_search_get_url nuget newtonsoft) = "https://www.nuget.org/packages?q=newtonsoft"
+    and test (_web_search_get_url huggingface llama) = "https://huggingface.co/search/full-text?q=llama"
+) $status -eq 0
